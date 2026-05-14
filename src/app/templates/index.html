@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ヒーロー -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">{{ basic.get('会社名', '') }}</span>
+    <h1 class="hero-title">{{ basic.get('キャッチコピー', '') }}</h1>
+    <a href="#contact" class="btn-primary">お問い合わせ</a>
+  </div>
+</section>
+
+<!-- 私たちについて -->
+<section class="section" id="about">
+  <div class="container">
+    <span class="section-label">About</span>
+    <h2 class="section-title">私たちについて</h2>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        {% for para in about.get('私たちについて', '').split('\n') %}
+          {% if para.strip() %}<p>{{ para }}</p>{% endif %}
+        {% endfor %}
+      </div>
+      <div class="about-values">
+        <div class="value-card">
+          <h3>Mission</h3>
+          <p>{{ about.get('ミッション', '') }}</p>
+        </div>
+        <div class="value-card">
+          <h3>Vision</h3>
+          <p>{{ about.get('ビジョン', '') }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- サービス -->
+<section class="section section-alt" id="services">
+  <div class="container">
+    <span class="section-label">Services</span>
+    <h2 class="section-title">サービス</h2>
+    <div class="section-divider"></div>
+    {% if services_top.get('セクション説明') %}
+      <p class="section-lead">{{ services_top.get('セクション説明') }}</p>
+    {% endif %}
+    <div class="services-grid">
+      {% for svc in services %}
+      <div class="service-card">
+        <h3>{{ svc.name }}</h3>
+        {% for line in svc.description.split('\n') %}
+          {% if line.strip() %}<p>{{ line }}</p>{% endif %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 会社情報 -->
+<section class="section" id="company">
+  <div class="container">
+    <span class="section-label">Company</span>
+    <h2 class="section-title">会社情報</h2>
+    <div class="section-divider"></div>
+    <table class="company-table">
+      {% set fields = [('会社名', '会社名'), ('設立', '設立'), ('代表取締役', '代表取締役'), ('資本金', '資本金'), ('従業員数', '従業員数')] %}
+      {% for label, key in fields %}
+        {% if basic.get(key) %}
+        <tr>
+          <th>{{ label }}</th>
+          <td>{{ basic.get(key) }}</td>
+        </tr>
+        {% endif %}
+      {% endfor %}
+      {% if contact.get('所在地') %}
+      <tr>
+        <th>所在地</th>
+        <td>{{ contact.get('所在地') }}</td>
+      </tr>
+      {% endif %}
+    </table>
+  </div>
+</section>
+
+<!-- お問い合わせ -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <span class="section-label">Contact</span>
+    <h2 class="section-title">お問い合わせ</h2>
+    <div class="section-divider"></div>
+    <div class="contact-grid">
+      {% if contact.get('メールアドレス') %}
+      <div class="contact-item">
+        <span class="contact-label">Mail</span>
+        <a href="mailto:{{ contact.get('メールアドレス') }}">{{ contact.get('メールアドレス') }}</a>
+      </div>
+      {% endif %}
+      {% if contact.get('電話番号') %}
+      <div class="contact-item">
+        <span class="contact-label">Tel</span>
+        <span>{{ contact.get('電話番号') }}</span>
+      </div>
+      {% endif %}
+      {% if contact.get('営業時間') %}
+      <div class="contact-item">
+        <span class="contact-label">Hours</span>
+        <span>{{ contact.get('営業時間') }}</span>
+      </div>
+      {% endif %}
+      {% if contact.get('所在地') %}
+      <div class="contact-item">
+        <span class="contact-label">Address</span>
+        <span>{{ contact.get('所在地') }}</span>
+      </div>
+      {% endif %}
+      {% if contact.get('アクセス') %}
+      <div class="contact-item">
+        <span class="contact-label">Access</span>
+        <ul class="access-list">
+          {% for line in contact.get('アクセス', '').splitlines() %}
+            {% if line.strip().startswith('- ') %}
+              <li>{{ line.strip()[2:] }}</li>
+            {% elif line.strip() %}
+              <li>{{ line.strip() }}</li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
